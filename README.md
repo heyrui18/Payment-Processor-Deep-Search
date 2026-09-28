@@ -1,4 +1,4 @@
-# Payment-Processor-Websearch
+# Payment-Processor-Deep-Search
 
 Claude Code skill **`psp-hunter`**: evidence-backed web discovery and first-pass screening of payment service providers
 (PSPs, processors, aggregators, acquirers, orchestration platforms) for given markets and payment channels, scored against a
