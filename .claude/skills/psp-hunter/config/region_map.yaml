@@ -1,0 +1,51 @@
+# Region aliases -> ISO 3166-1 alpha-2 country codes.
+# Add new regions here; no change to SKILL.md or scripts is needed.
+# The skill MUST show the expansion and get user confirmation before researching.
+# Ambiguous terms (e.g. "Asia", "APAC", "Southeast Asia excl. X") are NOT auto-expanded:
+# list them under `ambiguous` so the skill asks the user to choose.
+regions:
+  SEA:
+    - SG
+    - MY
+    - ID
+    - TH
+    - PH
+    - VN
+  LATAM:
+    - BR
+    - MX
+    - CO
+    - CL
+    - PE
+    - AR
+
+# Alternate spellings that resolve to a region key above (still requires confirmation).
+aliases:
+  "SOUTHEAST ASIA": SEA
+  "SOUTH EAST ASIA": SEA
+  "LATIN AMERICA": LATAM
+  "LATAM": LATAM
+
+# Terms that must never be silently expanded. Ask the user which countries they mean.
+ambiguous:
+  - APAC
+  - ASIA
+  - ASEAN
+  - SOUTH AMERICA
+  - CENTRAL AMERICA
+  - AMERICAS
+
+# Country code -> display name (used for output folder names and reports).
+countries:
+  SG: Singapore
+  MY: Malaysia
+  ID: Indonesia
+  TH: Thailand
+  PH: Philippines
+  VN: Vietnam
+  BR: Brazil
+  MX: Mexico
+  CO: Colombia
+  CL: Chile
+  PE: Peru
+  AR: Argentina

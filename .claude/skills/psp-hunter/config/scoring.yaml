@@ -1,0 +1,288 @@
+# psp-hunter scoring, enumerations, red-flag overrides and recommendation rules.
+# Everything the Python scripts validate or compute is read from this file -
+# edit here, not in code. Weights MUST total exactly 100 (build_xlsx.py fails otherwise).
+
+score_scale: {min: 1, max: 5}
+
+# weighted_score (0-100) = sum(score_i * weight_i) / score_scale.max
+weights:
+  channel_fit: 25
+  licensing_strength: 20
+  reputation_adverse_media: 15
+  digital_goods_mcc_fit: 15
+  cross_border_settlement_fit: 10
+  integration_maturity: 10
+  commercial_transparency: 5
+
+# Every dimension must carry score + rationale + evidence (list of source_ids).
+# `no_evidence_cap`: if `evidence` is empty the score may not exceed this value
+# ("do not award points because information was not found").
+dimensions:
+  channel_fit:
+    description: Breadth and quality of proof for requested channel x market pairs.
+    no_evidence_cap: 1
+    anchors:
+      1: No requested channel x market pair Confirmed or Claimed.
+      2: None Confirmed but at least one Claimed, OR fewer than 1/3 of requested pairs Confirmed.
+      3: At least 1/3 and fewer than 2/3 of requested pairs Confirmed.
+      4: At least 2/3 but not all requested pairs Confirmed.
+      5: All requested pairs Confirmed.
+    # Deterministic: build_xlsx.py recomputes channel_fit from the Channel Matrix and rejects a
+    # different authored score. share = Confirmed requested pairs / requested pairs.
+    auto_rule:
+      none_confirmed_none_claimed: 1
+      none_confirmed_some_claimed: 2
+      share_lt_1_3: 2
+      share_lt_2_3: 3
+      share_lt_1: 4
+      share_eq_1: 5
+  licensing_strength:
+    description: Licence -> exact contracting legal entity -> regulated activity -> market.
+    no_evidence_cap: 1
+    anchors:
+      1: Licence not found for a regulated activity, or Unverified.
+      2: Licensed parent or partner/sponsor only; contracting entity not matched.
+      3: Licensed entity found but scope/market match incomplete.
+      4: Licensed contracting entity, activity matches, register checked.
+      5: Licensed contracting entity, activity + market match, register checked, no conditions.
+  reputation_adverse_media:
+    description: Higher = stronger evidence of a clean profile and fewer material adverse findings.
+    no_evidence_cap: 3   # searches that find nothing are neutral, never a bonus
+    anchors:
+      1: Confirmed material adverse events (enforcement, insolvency, frozen funds).
+      2: Multiple credible adverse reports or a recurring merchant complaint pattern.
+      3: No material findings located (absence of evidence) or isolated complaints only.
+      4: Positive corroboration (regulator/enforcement register checked, clean) and no material findings.
+      5: Extensive corroborated clean record across regulators, media and merchant sources.
+  digital_goods_mcc_fit:
+    description: Fit with the merchant profile per the provider's own policies.
+    no_evidence_cap: 2
+    anchors:
+      1: Explicitly prohibited, or policy unclear and no evidence of relevant merchants.
+      2: Unclear; only indirect signals.
+      3: Restricted / allowed subject to approval.
+      4: Allowed subject to approval AND documented gaming/digital-goods merchants.
+      5: Explicitly allowed by published policy AND documented relevant merchants.
+  cross_border_settlement_fit:
+    description: Evidence a Singapore entity can contract and settle in usable currencies.
+    no_evidence_cap: 1
+    anchors:
+      1: Requires local incorporation, or contracting eligibility Unverified with no settlement evidence.
+      2: Settlement described, contracting eligibility Unverified.
+      3: Cross-border merchants supported, some conditions (sponsor bank/local entity) unclear.
+      4: Cross-border contracting documented, settlement currency/timing partly public.
+      5: Singapore-entity contracting, settlement currency, timing and entity all documented.
+  integration_maturity:
+    description: Public API docs, SDKs, sandbox, webhooks, developer portal, guides.
+    no_evidence_cap: 1
+    anchors:
+      1: No public technical documentation found.
+      2: Marketing pages or gated docs only.
+      3: API docs plus one of sandbox/SDK/webhooks.
+      4: API docs, sandbox, webhooks and SDKs.
+      5: All of the above plus reconciliation/status APIs and a developer portal.
+  commercial_transparency:
+    description: Published pricing and fee/reserve terms.
+    no_evidence_cap: 1
+    anchors:
+      1: Not found.
+      2: Sales-led / unpublished.
+      3: Partially published (some fees).
+      4: Published transaction fees plus some ancillary fees.
+      5: Fully published incl. settlement, FX, chargeback, payout, reserve terms.
+
+# ---- Enumerations enforced by build_xlsx.py ----------------------------------
+enums:
+  confidence: [High, Medium, Low]
+  channel_status: [Confirmed, "Claimed - unverified", "Not found"]
+  staleness_status: [Current, Stale, Historical, Unknown]
+  candidate_category: [local_acquirer, licensed_psp, regional_aggregator, global_cross_border_psp, orchestration_layer, Unverified]
+  licence_relationship: [Licensed contracting entity, Licensed parent, Licensed partner/sponsor, Licence not found, Unverified]
+  sanctions_status: [No public match found, Potential match - requires formal screening, Confirmed match, Unable to verify]
+  adverse_media_class: [Confirmed, Reported allegation, Disputed, Unverified, No findings located]
+  reputation_pattern: [isolated complaint, multiple complaints, recurring pattern, confirmed operational issue]
+  security_status: [Certified, Attested, Claimed, Not found]
+  mcc_status: [Explicitly allowed, Allowed subject to approval, Restricted, Explicitly prohibited, Unclear]
+  safeguarding_status: [Confirmed, Claimed, Not found, Not applicable]
+  pricing_status: [Published, Partially published, Sales-led / unpublished, Not found]
+  contracting_eligibility: [Eligible - documented, Conditional, Not eligible, Unverified]
+  fact_type: [company claim, verified evidence, third-party reporting, absence of evidence]
+  red_flag_status: [Confirmed, Potential - manual review, Dismissed]
+  severity: [Critical, High, Medium, Low]
+  depth: [quick, full]
+  recommendation: [Recommended for full DD, Candidate for full DD, Needs manual review, Do not proceed]
+  source_reliability: [Primary - regulator/channel owner, Primary - official PSP, Secondary - registry/association, Secondary - trade press, Tertiary - review platform, Lead only - SEO/listicle]
+  dd_check_status: [No issue identified, Concern, Adverse, Not found, Unverified, Not performed]
+
+# ---- Source hierarchy (lower rank = stronger). Used for validation + Sources tab ----
+source_types:
+  channel_owner_list:      {rank: 1, reliability: "Primary - regulator/channel owner"}
+  regulator_register:      {rank: 2, reliability: "Primary - regulator/channel owner"}
+  psp_website:             {rank: 3, reliability: "Primary - official PSP"}
+  api_documentation:       {rank: 4, reliability: "Primary - official PSP"}
+  psp_country_page:        {rank: 5, reliability: "Primary - official PSP"}
+  government_registry:     {rank: 6, reliability: "Secondary - registry/association"}
+  industry_association:    {rank: 7, reliability: "Secondary - registry/association"}
+  trade_press:             {rank: 8, reliability: "Secondary - trade press"}
+  funding_ma_reporting:    {rank: 9, reliability: "Secondary - trade press"}
+  merchant_review:         {rank: 10, reliability: "Tertiary - review platform"}
+  seo_listicle:            {rank: 11, reliability: "Lead only - SEO/listicle"}
+  search_log:              {rank: 12, reliability: "Lead only - SEO/listicle"}
+
+# Sources that may NEVER be the sole evidence for a Confirmed/High-confidence fact.
+lead_only_source_types: [seo_listicle, search_log]
+
+staleness_months: 12
+
+# ---- Checks required per depth (DD Checks tab categories) --------------------------
+required_checks:
+  quick: [licensing, sanctions, adverse_media, mcc_policy]
+  full:  [licensing, corporate, sanctions, pep, adverse_media, merchant_reputation,
+          security, mcc_policy, safeguarding, settlement, integration, commercial]
+
+# ---- Red flags -----------------------------------------------------------------
+# Override-eligible types. Numerical score can NEVER override these.
+red_flag_types:
+  unlicensed_regulated_activity:
+    severity: Critical
+    override: true
+    description: Unlicensed for an activity that requires licensing.
+  confirmed_sanctions_hit:
+    severity: Critical
+    override: true
+    description: Confirmed sanctions match on entity or controlling party.
+  active_regulatory_enforcement:
+    severity: Critical
+    override: true
+    description: Active regulatory enforcement materially relevant to the service.
+  mcc_explicitly_prohibited:
+    severity: Critical
+    override: true
+    description: Provider explicitly prohibits the merchant's relevant MCC/business model.
+  adverse_media_confirmed:
+    severity: High
+    override: false
+    description: Confirmed material adverse event within the last 3 years.
+  merchant_funds_pattern:
+    severity: High
+    override: false
+    description: Recurring pattern of frozen/withheld merchant funds or settlement delays.
+  licence_scope_mismatch:
+    severity: High
+    override: false
+    description: Licence does not match contracting entity, activity or market.
+  contracting_eligibility_unverified:
+    severity: Medium
+    override: false
+    description: Cannot show a Singapore entity can contract.
+  security_not_evidenced:
+    severity: Medium
+    override: false
+    description: No PCI DSS / ISO 27001 / SOC 2 evidence found.
+  stale_evidence:
+    severity: Low
+    override: false
+    description: Material evidence older than staleness_months.
+  other:
+    severity: Low
+    override: false
+    description: Other (describe in evidence).
+
+# ---- Recommendation rules (evaluated top to bottom; first match wins) ---------------
+shortlist:
+  min_confirmed_requested_channels: 1     # to be shortlisted at all
+  recommended_min_score: 70
+  candidate_min_score: 50
+  recommended_min_confidence: Medium      # Medium or High
+  target_handoff_count: [3, 5]            # advisory, not enforced
+
+recommendation_rules:
+  - id: R1
+    when: confirmed_override_red_flag
+    result: Do not proceed
+  - id: R2
+    when: potential_override_red_flag
+    result: Needs manual review
+  - id: R3
+    when: below_min_confirmed_channels
+    result: Needs manual review
+  - id: R4
+    when: score_ge_recommended_and_confidence_ok_and_no_open_high_flags
+    result: Recommended for full DD
+  - id: R5
+    when: score_ge_candidate
+    result: Candidate for full DD
+  - id: R6
+    when: low_confidence
+    result: Needs manual review
+  - id: R7
+    when: default
+    result: Do not proceed
+
+handoff:
+  skill: psp-due-diligence
+  shortlisted_recommendations: [Recommended for full DD, Candidate for full DD]
+  label: "Handoff: psp-due-diligence"
+
+confidence_order: [Low, Medium, High]
+
+# ---- Mapping of domain-specific statuses to the flat DD Checks `status` column --------------
+# "No issue identified" means only that nothing adverse was located; it is NOT clearance.
+dd_status_map:
+  licence_relationship:
+    Licensed contracting entity: No issue identified
+    Licensed parent: Concern
+    Licensed partner/sponsor: Concern
+    Licence not found: Not found
+    Unverified: Unverified
+  sanctions_status:
+    No public match found: No issue identified
+    Potential match - requires formal screening: Concern
+    Confirmed match: Adverse
+    Unable to verify: Unverified
+  adverse_media_class:
+    Confirmed: Adverse
+    Reported allegation: Concern
+    Disputed: Concern
+    Unverified: Unverified
+    No findings located: No issue identified
+  reputation_pattern:
+    isolated complaint: Concern
+    multiple complaints: Concern
+    recurring pattern: Adverse
+    confirmed operational issue: Adverse
+  security_status:
+    Certified: No issue identified
+    Attested: No issue identified
+    Claimed: Unverified
+    Not found: Not found
+  mcc_status:
+    Explicitly allowed: No issue identified
+    Allowed subject to approval: Concern
+    Restricted: Concern
+    Explicitly prohibited: Adverse
+    Unclear: Unverified
+  safeguarding_status:
+    Confirmed: No issue identified
+    Claimed: Unverified
+    Not found: Not found
+    Not applicable: No issue identified
+  pricing_status:
+    Published: No issue identified
+    Partially published: Concern
+    Sales-led / unpublished: Concern
+    Not found: Not found
+  contracting_eligibility:
+    Eligible - documented: No issue identified
+    Conditional: Concern
+    Not eligible: Adverse
+    Unverified: Unverified
+  integration_item:
+    "true": No issue identified
+    "false": Not found
+    Unverified: Unverified
+
+integration_items: [api_docs, sdk, sandbox, webhooks, developer_portal, integration_guide]
+contact_types: [sales_email, partnerships_email, bd_email, general_email, contact_form, office_address, company_phone, company_linkedin, sales_page, named_person]
+mcc_topics: [gaming, gambling, digital_goods, virtual_goods, gift_cards, prepaid, stored_value, vouchers, credits, cryptocurrency, high_risk, cross_border]
+profile_fields: [legal_entity, trading_name, hq_country, hq_city, founding_year, ownership, parent_group, registration_jurisdiction, registration_number, business_model, notable_merchants, notable_gaming_merchants]

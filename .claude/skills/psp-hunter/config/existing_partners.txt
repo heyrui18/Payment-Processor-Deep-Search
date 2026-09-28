@@ -1,0 +1,3 @@
+# psp-hunter existing partners - one legal entity or brand per line.
+# Lines starting with # are ignored. Matching candidates are NOT excluded;
+# they are labelled "Existing partner - check coverage expansion".

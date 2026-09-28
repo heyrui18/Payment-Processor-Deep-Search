@@ -1,0 +1,1079 @@
+# Canonical payment-channel map for SEA + LATAM.
+# - Matching is case/punctuation-insensitive on `aliases`. Preserve the user's original wording in the run
+#   record (channels[].user_term) and document the normalisation - never overwrite it.
+# - `owner_site_url` = the channel owner's/operator's own site (checked for reachability).
+# - `official_partner_url` = an OFFICIAL list of authorised PSPs/acquirers/aggregators, only if one exists.
+# - `partner_list_status`: found (list page/PDF fetched) | located_unverified (referenced but not confirmed) | not_found_public (searched, none published) | not_searched | inaccessible
+# - NEVER invent URLs. null + a status is the correct way to record "no official list found".
+# - `last_verified` is written by scripts/check_urls.py (URL reachability) and by researchers.
+
+channels:
+  PAYNOW:
+    canonical_name: PAYNOW
+    display_name: PayNow
+    type: QR/bank transfer
+    countries:
+    - SG
+    aliases:
+    - PayNow
+    - PayNow QR
+    - PayNow Corporate
+    channel_owner: Association of Banks in Singapore (ABS) / participating banks
+    owner_site_url: https://www.abs.org.sg
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: ''
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+  NETS:
+    canonical_name: NETS
+    display_name: NETS
+    type: local debit / QR
+    countries:
+    - SG
+    aliases:
+    - NETS
+    - NETS QR
+    - NETS debit
+    channel_owner: NETS (Network for Electronic Transfers Singapore)
+    owner_site_url: https://www.nets.com.sg
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: ''
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+  SGQR:
+    canonical_name: SGQR
+    display_name: SGQR
+    type: QR standard
+    countries:
+    - SG
+    aliases:
+    - SGQR
+    - SGQR+
+    - Singapore QR
+    channel_owner: MAS / IMDA / ABS (national QR standard)
+    owner_site_url: https://www.mas.gov.sg
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: ''
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+  GRABPAY:
+    canonical_name: GRABPAY
+    display_name: GrabPay
+    type: e-wallet
+    countries:
+    - SG
+    - MY
+    - PH
+    - ID
+    - TH
+    - VN
+    aliases:
+    - GrabPay
+    - Grab Pay
+    - GrabPay wallet
+    channel_owner: Grab Holdings
+    owner_site_url: https://www.grab.com
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: ''
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+  DUITNOW:
+    canonical_name: DUITNOW
+    display_name: DuitNow
+    type: QR/bank transfer
+    countries:
+    - MY
+    aliases:
+    - DuitNow
+    - DuitNow QR
+    - DuitNow Online Banking/Wallets
+    - DuitNow Transfer
+    channel_owner: PayNet (Payments Network Malaysia)
+    owner_site_url: https://www.paynet.my
+    official_partner_url: null
+    official_documentation_url: https://docs.developer.paynet.my/docs/duitNow-QR/introduction/overview
+    partner_list_status: not_found_public
+    last_verified: '2026-09-28'
+    notes: '2026-09-28 search: PayNet docs describe acquirer roles; no public acquirer list found.'
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+    official_documentation_url_status: skipped_robots
+    official_documentation_url_http: null
+  FPX:
+    canonical_name: FPX
+    display_name: FPX
+    type: online banking
+    countries:
+    - MY
+    aliases:
+    - FPX
+    - Financial Process Exchange
+    - FPX online banking
+    - Malaysia online banking
+    channel_owner: PayNet (Payments Network Malaysia)
+    owner_site_url: https://www.paynet.my
+    official_partner_url: null
+    official_documentation_url: https://paynet.my/business-solutions/fpx.html
+    partner_list_status: not_found_public
+    last_verified: '2026-09-28'
+    notes: '2026-09-28 search: PayNet describes acquiring banks and third-party acquirers but publishes no public
+      TPA list (participants via portal/contact).'
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+    official_documentation_url_status: reachable
+    official_documentation_url_http: 200
+  TNG_EWALLET:
+    canonical_name: TNG_EWALLET
+    display_name: Touch 'n Go eWallet
+    type: e-wallet
+    countries:
+    - MY
+    aliases:
+    - Touch 'n Go eWallet
+    - TNG eWallet
+    - Touch n Go
+    - TnG
+    channel_owner: TNG Digital Sdn Bhd
+    owner_site_url: https://www.tngdigital.com.my
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: ''
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+  BOOST:
+    canonical_name: BOOST
+    display_name: Boost
+    type: e-wallet
+    countries:
+    - MY
+    aliases:
+    - Boost
+    - Boost eWallet
+    - Boost wallet
+    channel_owner: Boost (Axiata-backed)
+    owner_site_url: https://myboost.co
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: ''
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+  QRIS:
+    canonical_name: QRIS
+    display_name: QRIS
+    type: QR standard
+    countries:
+    - ID
+    aliases:
+    - QRIS
+    - QR Indonesian Standard
+    - QR Code Indonesian Standard
+    channel_owner: Bank Indonesia / ASPI
+    owner_site_url: https://www.bi.go.id
+    official_partner_url: https://www.bi.go.id/id/layanan/informasi-perizinan/default.aspx
+    official_documentation_url: https://www.bi.go.id/id/fungsi-utama/sistem-pembayaran/ritel/kanal-layanan/qris/default.aspx
+    partner_list_status: located_unverified
+    last_verified: '2026-09-28'
+    notes: bi.go.id root gave an intermittent TLS reset to the script on 2026-09-28; other bi.go.id pages loaded
+      (HTTP 200 / WebFetch) the same day. BI licensed-institution directory (filter category QRIS); located via
+      search 2026-09-28; the QRIS category filter inside the directory was not confirmed.
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+    owner_site_url_manual_status: reachable
+    official_partner_url_status: reachable
+    official_partner_url_http: 200
+    official_documentation_url_status: reachable
+    official_documentation_url_http: 200
+  GOPAY:
+    canonical_name: GOPAY
+    display_name: GoPay
+    type: e-wallet
+    countries:
+    - ID
+    aliases:
+    - GoPay
+    - Go-Pay
+    - Gopay
+    channel_owner: GoTo Financial (PT Dompet Anak Bangsa)
+    owner_site_url: https://gopay.co.id
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: ''
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+  OVO:
+    canonical_name: OVO
+    display_name: OVO
+    type: e-wallet
+    countries:
+    - ID
+    aliases:
+    - OVO
+    - OVO wallet
+    channel_owner: PT Visionet Internasional (OVO)
+    owner_site_url: https://www.ovo.id
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: ''
+    owner_site_url_status: reachable
+    owner_site_url_http: 202
+  DANA:
+    canonical_name: DANA
+    display_name: DANA
+    type: e-wallet
+    countries:
+    - ID
+    aliases:
+    - DANA
+    - DANA Indonesia
+    - Dana wallet
+    channel_owner: PT Espay Debit Indonesia Koe (DANA)
+    owner_site_url: https://www.dana.id
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: 'owner_site_url NOT confirmed reachable on 2026-09-28: automated check (unreachable) and a WebFetch retry
+      did not succeed or were blocked; access controls not bypassed. Re-verify before relying on it.'
+    owner_site_url_status: unreachable
+    owner_site_url_http: null
+  SHOPEEPAY:
+    canonical_name: SHOPEEPAY
+    display_name: ShopeePay
+    type: e-wallet
+    countries:
+    - ID
+    - MY
+    - TH
+    - PH
+    - VN
+    - SG
+    aliases:
+    - ShopeePay
+    - Shopee Pay
+    - AirPay
+    channel_owner: Sea Group (Shopee)
+    owner_site_url: https://shopeepay.co.id
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: ''
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+  LINKAJA:
+    canonical_name: LINKAJA
+    display_name: LinkAja
+    type: e-wallet
+    countries:
+    - ID
+    aliases:
+    - LinkAja
+    - Link Aja
+    channel_owner: PT Fintek Karya Nusantara (LinkAja)
+    owner_site_url: https://www.linkaja.id
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: ''
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+  VIRTUAL_ACCOUNT_ID:
+    canonical_name: VIRTUAL_ACCOUNT_ID
+    display_name: Virtual Account (Indonesia)
+    type: bank transfer
+    countries:
+    - ID
+    aliases:
+    - Virtual Account
+    - VA
+    - Bank transfer virtual account
+    - BCA VA
+    - Mandiri VA
+    - BNI VA
+    - BRI VA
+    channel_owner: Indonesian banks (multiple)
+    owner_site_url: https://www.bi.go.id
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: bi.go.id root gave an intermittent TLS reset to the script on 2026-09-28; other bi.go.id pages loaded
+      (HTTP 200 / WebFetch) the same day.
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+    owner_site_url_manual_status: reachable
+  PROMPTPAY:
+    canonical_name: PROMPTPAY
+    display_name: PromptPay
+    type: QR/bank transfer
+    countries:
+    - TH
+    aliases:
+    - PromptPay
+    - Thai QR
+    - Thai QR Payment
+    - PromptPay QR
+    channel_owner: Bank of Thailand / National ITMX
+    owner_site_url: https://www.itmx.co.th
+    official_partner_url: https://www.bot.or.th/content/dam/bot/documents/th/financial-innovation/digital-finance-and-payment/promptpay/PromptPay-ServiceProvider.pdf
+    official_documentation_url: null
+    partner_list_status: found
+    last_verified: '2026-09-28'
+    notes: 'owner_site_url NOT confirmed reachable on 2026-09-28: automated check (unreachable) and a WebFetch retry
+      did not succeed or were blocked; access controls not bypassed. Re-verify before relying on it. BOT PDF list
+      of PromptPay service providers (banks, e-wallets, RTP/PayAlert providers); found via search 2026-09-28. PDF
+      fetched 2026-09-28 (as-of date not determinable from the fetch).'
+    owner_site_url_status: unreachable
+    owner_site_url_http: 302
+    official_partner_url_status: reachable
+    official_partner_url_http: 200
+    owner_site_url_manual_status: unreachable
+  TRUEMONEY:
+    canonical_name: TRUEMONEY
+    display_name: TrueMoney
+    type: e-wallet
+    countries:
+    - TH
+    aliases:
+    - TrueMoney
+    - True Money
+    - TrueMoney Wallet
+    channel_owner: TrueMoney (Ascend Money)
+    owner_site_url: https://www.truemoney.com
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: ''
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+  RABBIT_LINE_PAY:
+    canonical_name: RABBIT_LINE_PAY
+    display_name: LINE Pay Thailand (formerly Rabbit LINE Pay)
+    type: e-wallet
+    countries:
+    - TH
+    aliases:
+    - Rabbit LINE Pay
+    - LINE Pay Thailand
+    - LINE Pay TH
+    - LINE Pay (Thailand)
+    channel_owner: Rabbit LINE Pay Co.
+    owner_site_url: null
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: Rebranded to LINE Pay (Thailand) Co., Ltd. effective 2023-10-18 per LMWN announcement (https://lmwn.com/line-pay-rebranding-en/,
+      secondary source). Previously listed pay.line.me/th returned 404; no official site URL verified.
+  GCASH:
+    canonical_name: GCASH
+    display_name: GCash
+    type: e-wallet
+    countries:
+    - PH
+    aliases:
+    - GCash
+    - G-Cash
+    - Globe GCash
+    - GCash wallet
+    channel_owner: Mynt (Globe Fintech Innovations, Inc.)
+    owner_site_url: https://www.gcash.com
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_found_public
+    last_verified: '2026-09-28'
+    notes: '2026-09-28: gcash.com/partners/webpay lists merchants/billers only; no official list of authorised PSPs
+      located.'
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+  MAYA:
+    canonical_name: MAYA
+    display_name: Maya
+    type: e-wallet
+    countries:
+    - PH
+    aliases:
+    - Maya
+    - PayMaya
+    - Maya wallet
+    - Maya Philippines
+    channel_owner: Maya Philippines, Inc.
+    owner_site_url: https://www.maya.ph
+    official_partner_url: null
+    official_documentation_url: https://developers.maya.ph/docs/maya-api-products
+    partner_list_status: not_found_public
+    last_verified: '2026-09-28'
+    notes: '2026-09-28: Maya developer page lists Maya''s own API products only; no official list of authorised
+      PSPs located.'
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+    official_documentation_url_status: reachable
+    official_documentation_url_http: 200
+  SEVEN_ELEVEN_CLIQQ:
+    canonical_name: SEVEN_ELEVEN_CLIQQ
+    display_name: 7-Eleven CLIQQ
+    type: over-the-counter cash
+    countries:
+    - PH
+    aliases:
+    - 7-Eleven CLIQQ
+    - 7-Eleven Cliqq
+    - CLIQQ
+    - Cliqq kiosk
+    - 7-Eleven PH cash payment
+    channel_owner: Philippine Seven Corporation (7-Eleven Philippines)
+    owner_site_url: https://www.7-eleven.com.ph
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_found_public
+    last_verified: '2026-09-28'
+    notes: '2026-09-28: cliqq.net FAQ names no PSP partners or operator entity; no official PSP list located. BSP
+      OPS register (as of 2026-08-28) lists Philippine Seven Corporation, OPSCOR-2020-0036.'
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+  INSTAPAY:
+    canonical_name: INSTAPAY
+    display_name: InstaPay
+    type: bank transfer
+    countries:
+    - PH
+    aliases:
+    - InstaPay
+    - Insta Pay
+    channel_owner: Philippine Clearing House Corporation (PCHC) / BSP
+    owner_site_url: https://www.pchc.com.ph
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: ''
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+  PESONET:
+    canonical_name: PESONET
+    display_name: PESONet
+    type: bank transfer
+    countries:
+    - PH
+    aliases:
+    - PESONet
+    - Peso Net
+    channel_owner: Philippine Clearing House Corporation (PCHC) / BSP
+    owner_site_url: https://www.pchc.com.ph
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: ''
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+  BAYAD:
+    canonical_name: BAYAD
+    display_name: Bayad
+    type: over-the-counter cash
+    countries:
+    - PH
+    aliases:
+    - Bayad
+    - Bayad Center
+    - Bayad Center Inc.
+    channel_owner: Bayad Center
+    owner_site_url: https://www.bayad.com
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: ''
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+  ECPAY:
+    canonical_name: ECPAY
+    display_name: ECPay
+    type: over-the-counter cash
+    countries:
+    - PH
+    aliases:
+    - ECPay
+    - EC Pay
+    channel_owner: Ecpay (Electronic Commerce Payments) Inc.
+    owner_site_url: https://www.ecpay.com.ph
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: ''
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+  MOMO:
+    canonical_name: MOMO
+    display_name: MoMo
+    type: e-wallet
+    countries:
+    - VN
+    aliases:
+    - MoMo
+    - Momo wallet
+    - M_Service MoMo
+    channel_owner: M_Service JSC (MoMo)
+    owner_site_url: https://momo.vn
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: ''
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+  ZALOPAY:
+    canonical_name: ZALOPAY
+    display_name: ZaloPay
+    type: e-wallet
+    countries:
+    - VN
+    aliases:
+    - ZaloPay
+    - Zalo Pay
+    channel_owner: Zion / VNG (ZaloPay)
+    owner_site_url: https://zalopay.vn
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: ''
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+  VNPAY_QR:
+    canonical_name: VNPAY_QR
+    display_name: VNPAY-QR
+    type: QR
+    countries:
+    - VN
+    aliases:
+    - VNPAY
+    - VNPAY-QR
+    - VNPay QR
+    channel_owner: VNPAY JSC
+    owner_site_url: https://vnpay.vn
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: ''
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+  VIETTEL_MONEY:
+    canonical_name: VIETTEL_MONEY
+    display_name: Viettel Money
+    type: e-wallet / carrier
+    countries:
+    - VN
+    aliases:
+    - Viettel Money
+    - ViettelPay
+    channel_owner: Viettel Digital Services
+    owner_site_url: https://viettelmoney.vn
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: ''
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+  NAPAS:
+    canonical_name: NAPAS
+    display_name: NAPAS
+    type: domestic card/bank switch
+    countries:
+    - VN
+    aliases:
+    - NAPAS
+    - NAPAS card
+    - Vietnam domestic ATM card
+    channel_owner: National Payment Corporation of Vietnam (NAPAS)
+    owner_site_url: https://napas.com.vn
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: ''
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+  PIX:
+    canonical_name: PIX
+    display_name: Pix
+    type: instant payment
+    countries:
+    - BR
+    aliases:
+    - PIX
+    - Pix
+    - Pix QR
+    - Pix instant payment
+    channel_owner: Banco Central do Brasil
+    owner_site_url: https://www.bcb.gov.br
+    official_partner_url: https://www.bcb.gov.br/estabilidadefinanceira/pix-participantes
+    official_documentation_url: null
+    partner_list_status: located_unverified
+    last_verified: '2026-09-28'
+    notes: 'BCB publishes dated participant lists (found via search 2026-09-28: latest published 2026-07-16). Lists
+      Pix participants, not merchant-acquiring PSP endorsements. 2026-09-28: BCB "Area das instituicoes participantes
+      no Pix" page loads (JS-rendered); search results referenced dated participant-list PDFs under bcb.gov.br/content/estabilidadefinanceira/participantes_pix_pdf/
+      but the sampled PDF URL (20260716) returned "Objeto nao encontrado", so a downloadable list was not confirmed.'
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+    official_partner_url_status: reachable
+    official_partner_url_http: 404
+    official_partner_url_manual_status: reachable
+  BOLETO:
+    canonical_name: BOLETO
+    display_name: Boleto
+    type: voucher/bank slip
+    countries:
+    - BR
+    aliases:
+    - Boleto
+    - Boleto Bancario
+    - Boleto Bancário
+    - Boleto Flash
+    channel_owner: FEBRABAN / Brazilian banks
+    owner_site_url: https://portal.febraban.org.br
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: 'owner_site_url NOT confirmed reachable on 2026-09-28: automated check (unreachable) and a WebFetch retry
+      did not succeed or were blocked; access controls not bypassed. Re-verify before relying on it.'
+    owner_site_url_status: unreachable
+    owner_site_url_http: null
+  ELO:
+    canonical_name: ELO
+    display_name: Elo
+    type: local card scheme
+    countries:
+    - BR
+    aliases:
+    - Elo
+    - Elo card
+    channel_owner: Elo Servicos S.A.
+    owner_site_url: https://www.elo.com.br
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: ''
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+  OXXO:
+    canonical_name: OXXO
+    display_name: OXXO
+    type: cash voucher
+    countries:
+    - MX
+    aliases:
+    - OXXO
+    - OXXO Pay
+    - OXXOPay
+    - Oxxo cash
+    channel_owner: FEMSA / OXXO
+    owner_site_url: https://www.oxxo.com
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: 'owner_site_url NOT confirmed reachable on 2026-09-28: automated check (blocked_automated) and a WebFetch
+      retry did not succeed or were blocked; access controls not bypassed. Re-verify before relying on it.'
+    owner_site_url_status: blocked_automated
+    owner_site_url_http: 403
+  SPEI:
+    canonical_name: SPEI
+    display_name: SPEI
+    type: bank transfer
+    countries:
+    - MX
+    aliases:
+    - SPEI
+    - SPEI transfer
+    - Sistema de Pagos Electronicos Interbancarios
+    channel_owner: Banco de Mexico (Banxico)
+    owner_site_url: https://www.banxico.org.mx
+    official_partner_url: https://www.banxico.org.mx/cep-scl/listaInstituciones.do
+    official_documentation_url: https://www.banxico.org.mx/monspei/
+    partner_list_status: found
+    last_verified: '2026-09-28'
+    notes: 'Banxico institution list (codes/names of SPEI participants) and connection monitor; found via search
+      2026-09-28. Page fetched 2026-09-28: lists institution codes and names.'
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+    official_partner_url_status: reachable
+    official_partner_url_http: 200
+    official_documentation_url_status: reachable
+    official_documentation_url_http: 200
+  PSE:
+    canonical_name: PSE
+    display_name: PSE
+    type: online banking
+    countries:
+    - CO
+    aliases:
+    - PSE
+    - Pagos Seguros en Linea
+    - PSE ACH
+    - PSE Colombia
+    channel_owner: ACH Colombia
+    owner_site_url: https://www.pse.com.co
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: ''
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+  EFECTY:
+    canonical_name: EFECTY
+    display_name: Efecty
+    type: cash voucher
+    countries:
+    - CO
+    aliases:
+    - Efecty
+    - Efecty cash
+    channel_owner: Efecty (Grupo Empresarial en Linea)
+    owner_site_url: https://www.efecty.com.co
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: 'owner_site_url NOT confirmed reachable on 2026-09-28: automated check (unreachable) and a WebFetch retry
+      did not succeed or were blocked; access controls not bypassed. Re-verify before relying on it.'
+    owner_site_url_status: unreachable
+    owner_site_url_http: null
+  NEQUI:
+    canonical_name: NEQUI
+    display_name: Nequi
+    type: e-wallet
+    countries:
+    - CO
+    aliases:
+    - Nequi
+    - Nequi wallet
+    channel_owner: Bancolombia (Nequi)
+    owner_site_url: https://www.nequi.com.co
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: ''
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+  DAVIPLATA:
+    canonical_name: DAVIPLATA
+    display_name: Daviplata
+    type: e-wallet
+    countries:
+    - CO
+    aliases:
+    - Daviplata
+    - DaviPlata
+    channel_owner: Davivienda (Daviplata)
+    owner_site_url: https://www.daviplata.com
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: ''
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+  WEBPAY:
+    canonical_name: WEBPAY
+    display_name: Webpay
+    type: local cards / online banking
+    countries:
+    - CL
+    aliases:
+    - Webpay
+    - Webpay Plus
+    - Redcompra
+    - Transbank Webpay
+    channel_owner: Transbank S.A.
+    owner_site_url: https://www.transbank.cl
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: 'owner_site_url NOT confirmed reachable on 2026-09-28: automated check (blocked_automated) and a WebFetch
+      retry did not succeed or were blocked; access controls not bypassed. Re-verify before relying on it.'
+    owner_site_url_status: blocked_automated
+    owner_site_url_http: 403
+  KHIPU:
+    canonical_name: KHIPU
+    display_name: Khipu
+    type: bank transfer
+    countries:
+    - CL
+    aliases:
+    - Khipu
+    - khipu transfer
+    channel_owner: Khipu SpA
+    owner_site_url: https://khipu.com
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: ''
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+  PAGOEFECTIVO:
+    canonical_name: PAGOEFECTIVO
+    display_name: PagoEfectivo
+    type: cash voucher
+    countries:
+    - PE
+    aliases:
+    - PagoEfectivo
+    - Pago Efectivo
+    - PagoEfectivo cash
+    channel_owner: Grupo El Comercio (PagoEfectivo)
+    owner_site_url: https://pagoefectivo.pe
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: ''
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+  YAPE:
+    canonical_name: YAPE
+    display_name: Yape
+    type: e-wallet
+    countries:
+    - PE
+    aliases:
+    - Yape
+    - Yape wallet
+    channel_owner: Banco de Credito del Peru (BCP)
+    owner_site_url: https://www.yape.com.pe
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: ''
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+  PLIN:
+    canonical_name: PLIN
+    display_name: Plin
+    type: e-wallet / interoperability
+    countries:
+    - PE
+    aliases:
+    - Plin
+    channel_owner: Interbank / BBVA / Scotiabank / BCP
+    owner_site_url: https://plin.pe
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: ''
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+  MERCADO_PAGO:
+    canonical_name: MERCADO_PAGO
+    display_name: Mercado Pago
+    type: e-wallet
+    countries:
+    - AR
+    - BR
+    - MX
+    - CO
+    - CL
+    - PE
+    aliases:
+    - Mercado Pago
+    - MercadoPago
+    - Mercado Pago wallet
+    channel_owner: MercadoLibre
+    owner_site_url: https://www.mercadopago.com
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: ''
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+  RAPIPAGO:
+    canonical_name: RAPIPAGO
+    display_name: Rapipago
+    type: cash voucher
+    countries:
+    - AR
+    aliases:
+    - Rapipago
+    - Rapi Pago
+    channel_owner: Rapipago S.A.
+    owner_site_url: https://www.rapipago.com.ar
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: 'owner_site_url NOT confirmed reachable on 2026-09-28: automated check (unreachable) and a WebFetch retry
+      did not succeed or were blocked; access controls not bypassed. Re-verify before relying on it.'
+    owner_site_url_status: unreachable
+    owner_site_url_http: null
+  PAGO_FACIL:
+    canonical_name: PAGO_FACIL
+    display_name: Pago Facil
+    type: cash voucher
+    countries:
+    - AR
+    aliases:
+    - Pago Facil
+    - Pago Fácil
+    - PagoFacil
+    channel_owner: Pago Facil
+    owner_site_url: https://www.pagofacil.com.ar
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: 'owner_site_url NOT confirmed reachable on 2026-09-28: automated check (unreachable) and a WebFetch retry
+      did not succeed or were blocked; access controls not bypassed. Re-verify before relying on it.'
+    owner_site_url_status: unreachable
+    owner_site_url_http: null
+  TRANSFERENCIAS_3:
+    canonical_name: TRANSFERENCIAS_3
+    display_name: Transferencias 3.0
+    type: bank transfer / QR
+    countries:
+    - AR
+    aliases:
+    - Transferencias 3.0
+    - Transferencia 3.0
+    - Argentine QR interoperable
+    channel_owner: Banco Central de la Republica Argentina
+    owner_site_url: https://www.bcra.gob.ar
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: '2026-09-28'
+    notes: ''
+    owner_site_url_status: reachable
+    owner_site_url_http: 200
+  CARRIER_BILLING:
+    canonical_name: CARRIER_BILLING
+    display_name: Carrier billing
+    type: carrier billing
+    countries: &id001
+    - SG
+    - MY
+    - ID
+    - TH
+    - PH
+    - VN
+    - BR
+    - MX
+    - CO
+    - CL
+    - PE
+    - AR
+    aliases:
+    - carrier billing
+    - direct carrier billing
+    - DCB
+    - operator billing
+    - mobile carrier billing
+    - mobile billing
+    channel_owner: Mobile network operators (per country; no single owner)
+    owner_site_url: null
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: null
+    notes: ''
+  PREPAID_CARDS:
+    canonical_name: PREPAID_CARDS
+    display_name: Prepaid cards
+    type: prepaid cards
+    countries: *id001
+    aliases:
+    - prepaid cards
+    - prepaid card
+    - stored value card
+    channel_owner: Card schemes / issuers (no single owner)
+    owner_site_url: null
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: null
+    notes: ''
+  CASH_VOUCHERS:
+    canonical_name: CASH_VOUCHERS
+    display_name: Cash vouchers
+    type: cash voucher
+    countries: *id001
+    aliases:
+    - cash vouchers
+    - cash voucher
+    - over-the-counter cash
+    - OTC cash
+    - pay at store
+    channel_owner: Per-country OTC networks (no single owner)
+    owner_site_url: null
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: null
+    notes: ''
+  LOCAL_CARDS:
+    canonical_name: LOCAL_CARDS
+    display_name: Local cards
+    type: local cards
+    countries: *id001
+    aliases:
+    - local cards
+    - domestic cards
+    - local debit cards
+    - domestic card schemes
+    channel_owner: Domestic card schemes (NETS, Elo, Redcompra, ...) - per country
+    owner_site_url: null
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: null
+    notes: ''
+  BNPL:
+    canonical_name: BNPL
+    display_name: BNPL
+    type: buy now pay later
+    countries: *id001
+    aliases:
+    - BNPL
+    - buy now pay later
+    - pay later
+    channel_owner: Individual BNPL providers (Atome, Kredivo, Akulaku, ...) - no single owner
+    owner_site_url: null
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: null
+    notes: ''

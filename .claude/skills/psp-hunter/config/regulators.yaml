@@ -1,0 +1,279 @@
+# Regulators and public licence registers for SEA + LATAM.
+# `status` describes the primary register_url; it is written by scripts/check_urls.py
+# (reachable | blocked_automated | unreachable | skipped_robots | unchecked).
+# NEVER invent a URL: if a register cannot be located set register_url: null and explain in `notes`.
+# `relevant_licence_types` are descriptive starting points for the researcher - always confirm the
+# exact licence class and scope on the register itself.
+
+countries:
+  SG:
+    code: SG
+    regulator: Monetary Authority of Singapore (MAS)
+    regulator_url: https://www.mas.gov.sg
+    register_url: https://eservices.mas.gov.sg/fid
+    additional_registers: []
+    relevant_licence_types:
+    - Major Payment Institution (MPI) - Payment Services Act 2019
+    - Standard Payment Institution (SPI) - Payment Services Act 2019
+    - Regulated activities - merchant acquisition, e-money issuance, domestic/cross-border money transfer, account
+      issuance
+    last_verified: '2026-09-28'
+    status: reachable
+    regulator_url_status: reachable
+    regulator_url_http: 200
+    register_url_status: reachable
+    register_url_http: 200
+  MY:
+    code: MY
+    regulator: Bank Negara Malaysia (BNM)
+    regulator_url: https://www.bnm.gov.my
+    register_url: https://www.bnm.gov.my/regulations/fsp-directory
+    additional_registers:
+    - name: BNM Financial Consumer Alert List (unauthorised entities)
+      register_url: https://www.bnm.gov.my/financial-consumer-alert-list
+      register_url_status: reachable
+      register_url_http: 403
+      last_verified: '2026-09-28'
+      status: reachable
+      register_url_manual_status: reachable
+      register_url_auto_status: blocked_automated
+    relevant_licence_types:
+    - Approved issuer of designated payment instrument (e-money) - Financial Services Act 2013
+    - Registered merchant acquirer / payment system operator
+    last_verified: '2026-09-28'
+    status: reachable
+    notes: FSP Directory lists e-money issuers, approved payment system operators and registered merchant acquirers
+      (bank / non-bank).
+    regulator_url_status: reachable
+    regulator_url_http: 403
+    register_url_status: reachable
+    register_url_http: 403
+    verification_note: 'Script got HTTP 403 (bot block). Re-checked 2026-09-28 with WebFetch: FSP Directory and
+      Alert List load; directory offers e-money issuer (non-bank) and registered merchant acquirer categories.'
+    register_url_manual_status: reachable
+    regulator_url_manual_status: reachable
+    regulator_url_auto_status: blocked_automated
+    register_url_auto_status: blocked_automated
+  ID:
+    code: ID
+    regulator: Bank Indonesia (BI)
+    regulator_url: https://www.bi.go.id
+    register_url: https://www.bi.go.id/id/layanan/informasi-perizinan/default.aspx
+    additional_registers:
+    - name: BI Perizinan (licensing) section
+      register_url: https://www.bi.go.id/id/fungsi-utama/sistem-pembayaran/perizinan/default.aspx
+      register_url_status: reachable
+      register_url_http: 200
+      last_verified: '2026-09-28'
+      status: reachable
+      register_url_manual_status: reachable
+    relevant_licence_types:
+    - Payment Service Provider (PJP) licence categories 1-3
+    - E-money / e-wallet issuer, payment gateway, acquiring services
+    last_verified: '2026-09-28'
+    status: reachable
+    notes: Register lists PJP categories 1-3 and payment infrastructure providers.
+    regulator_url_status: reachable
+    regulator_url_http: 200
+    register_url_status: reachable
+    register_url_http: 200
+    verification_note: 'Script TLS handshake failed intermittently (earlier run: HTTP 200). Re-checked 2026-09-28
+      with WebFetch: register page loads and links to Payment System licensed-institution lists.'
+    register_url_manual_status: reachable
+    regulator_url_manual_status: reachable
+  TH:
+    code: TH
+    regulator: Bank of Thailand (BOT)
+    regulator_url: https://www.bot.or.th
+    register_url: https://www.bot.or.th/en/our-roles/financial-institutions/Thailand-financial-institutions-and-financial-service-providers.html
+    additional_registers:
+    - name: BOT Payment Systems Act oversight / licence process
+      register_url: https://www.bot.or.th/en/our-roles/payment-systems/payment-act-oversight.html
+      register_url_status: reachable
+      register_url_http: 200
+      last_verified: '2026-09-28'
+      status: reachable
+    relevant_licence_types:
+    - Designated payment service licence / registration - Payment Systems Act B.E. 2560
+    - E-money, e-payment acceptance services
+    last_verified: '2026-09-28'
+    status: reachable
+    notes: A dedicated public list of licensed designated payment service providers was not located in searches;
+      the FI/FSP directory page is the closest official register. Confirm licence status per entity.
+    regulator_url_status: reachable
+    regulator_url_http: 200
+    register_url_status: reachable
+    register_url_http: 200
+  PH:
+    code: PH
+    regulator: Bangko Sentral ng Pilipinas (BSP)
+    regulator_url: https://www.bsp.gov.ph
+    register_url: https://www.bsp.gov.ph/paymentandsettlement/cor.pdf
+    additional_registers:
+    - name: BSP Supervised Electronic Money Issuers (EMI) list
+      register_url: https://www.bsp.gov.ph/Lists/Directories/Attachments/7/emi.pdf
+      register_url_status: reachable
+      register_url_http: 200
+      last_verified: '2026-09-28'
+      status: reachable
+    relevant_licence_types:
+    - Electronic Money Issuer (EMI)
+    - Operator of Payment System (OPS) - National Payment Systems Act (RA 11127)
+    - Remittance and Transfer Company (RTC)
+    last_verified: '2026-09-28'
+    status: reachable
+    notes: Primary register = BSP-registered Operators of Payment Systems (OPS) PDF (Certificates of Registration).
+    regulator_url_status: reachable
+    regulator_url_http: 403
+    register_url_status: reachable
+    register_url_http: 200
+    verification_note: Root site returned 403 to script; loads via WebFetch 2026-09-28. Register PDFs (OPS, EMI)
+      returned HTTP 200 to script. Lists are PDFs - check the "as of" date in the document.
+    regulator_url_manual_status: reachable
+    regulator_url_auto_status: blocked_automated
+  VN:
+    code: VN
+    regulator: State Bank of Vietnam (SBV)
+    regulator_url: https://www.sbv.gov.vn
+    register_url: https://sbv.gov.vn/en/w/sbv620432
+    additional_registers: []
+    relevant_licence_types:
+    - Intermediary payment service licence (e-wallet, payment gateway, e-collection/disbursement) - Decree 101/2012
+      as amended
+    last_verified: '2026-09-28'
+    status: reachable
+    notes: List of non-bank intermediary payment service providers, dated 09/12/2024 (most recent located; may be
+      stale - check SBV site for newer).
+    regulator_url_status: reachable
+    regulator_url_http: 200
+    register_url_status: reachable
+    register_url_http: 200
+  BR:
+    code: BR
+    regulator: Banco Central do Brasil (BACEN / BCB)
+    regulator_url: https://www.bcb.gov.br
+    register_url: https://www.bcb.gov.br/estabilidadefinanceira/buscainstituicao
+    additional_registers: []
+    relevant_licence_types:
+    - Instituicao de Pagamento (IP) - issuer of e-money, acquirer (credenciador), payment initiation
+    - Sociedade de Credito Direto (SCD), banks
+    last_verified: '2026-09-28'
+    status: reachable
+    regulator_url_status: reachable
+    regulator_url_http: 200
+    register_url_status: reachable
+    register_url_http: 200
+  MX:
+    code: MX
+    regulator: Banco de Mexico (Banxico) and Comision Nacional Bancaria y de Valores (CNBV)
+    regulator_url: https://www.banxico.org.mx
+    register_url: https://www.cnbv.gob.mx/Entidades-Autorizadas/Paginas/FondosPagoElectronico.aspx
+    additional_registers:
+    - name: Banxico joint rules for IFPE
+      register_url: https://www.banxico.org.mx/marco-normativo/normativa-emitida-por-el-banco-de-mexico/reglas-conjuntas-instituciones-de-fondos-de-pago-e/pagina-reglas-conjuntas-ins.html
+      register_url_status: reachable
+      register_url_http: 200
+      last_verified: '2026-09-28'
+      status: reachable
+    relevant_licence_types:
+    - Institucion de Fondos de Pago Electronico (IFPE) - Ley Fintech (CNBV authorised, Banxico rules)
+    - Banks / acquiring banks (payment processors typically contract via a bank)
+    last_verified: '2026-09-28'
+    status: reachable
+    notes: Payment processors/aggregators that are not IFPEs typically contract through an acquiring bank - check
+      the bank as well.
+    regulator_url_status: reachable
+    regulator_url_http: 200
+    register_url_status: reachable
+    register_url_http: null
+    verification_note: 'Script failed TLS verification (incomplete certificate chain on cnbv.gob.mx). Loaded in
+      the Browser pane 2026-09-28: searchable table of IFPE razon social / sector.'
+    register_url_manual_status: reachable
+    register_url_auto_status: unreachable
+  CO:
+    code: CO
+    regulator: Superintendencia Financiera de Colombia (SFC)
+    regulator_url: https://www.superfinanciera.gov.co
+    register_url: https://www.superfinanciera.gov.co/publicaciones/10101317/informes-y-cifrascifrassociedades-especializadas-en-depositos-y-pagos-electronicos-sedpe-10101317/
+    additional_registers:
+    - name: SFC supervised entities
+      register_url: https://www.superfinanciera.gov.co/publicaciones/13067/industrias-supervisadasentidades-vigiladas-por-la-superintendencia-financiera-de-colombia-13067/
+      register_url_status: unreachable
+      register_url_http: 403
+      last_verified: '2026-09-28'
+      status: unreachable
+      register_url_manual_status: unreachable
+      register_url_auto_status: blocked_automated
+    relevant_licence_types:
+    - Sociedad Especializada en Depositos y Pagos Electronicos (SEDPE)
+    - Banks / financing companies acting as acquirers
+    last_verified: '2026-09-28'
+    status: unreachable
+    regulator_url_status: unreachable
+    regulator_url_http: 403
+    register_url_status: unreachable
+    register_url_http: 403
+    verification_note: 'Script HTTP 403; Browser pane also returned "The request is blocked" (WAF). Access control
+      NOT bypassed. Use an alternative (SFC published lists / PDFs, secondary confirmation) and record as inaccessible
+      in every run. Note: colombia entry is the only register that stayed unreachable after re-checks.'
+    register_url_manual_status: unreachable
+    regulator_url_manual_status: unreachable
+    regulator_url_auto_status: blocked_automated
+    register_url_auto_status: blocked_automated
+  CL:
+    code: CL
+    regulator: Comision para el Mercado Financiero (CMF)
+    regulator_url: https://www.cmfchile.cl
+    register_url: https://www.cmfchile.cl/portal/principal/623/w4-propertyvalue-48681.html
+    additional_registers: []
+    relevant_licence_types:
+    - Emisor / Operador de tarjetas de pago (non-bank)
+    - Ley Fintec 21.521 registered service providers
+    last_verified: '2026-09-28'
+    status: reachable
+    notes: CMF "Tipos de entidades supervisadas" index (resolved URL after redirect in a browser session) with searchable
+      supervised-entity finder; older direct links to the payment-card-operator registry returned 404. Non-bank
+      issuer / operator registries must be located from this index per entity.
+    regulator_url_status: reachable
+    regulator_url_http: 200
+    register_url_status: reachable
+    register_url_http: 200
+  PE:
+    code: PE
+    regulator: Superintendencia de Banca, Seguros y AFP (SBS)
+    regulator_url: https://www.sbs.gob.pe
+    register_url: https://www.sbs.gob.pe/supervisados-y-registros/empresas-supervisadas/directorio-de-empresas-de-servicios-complementarios-y-conexos/empresas-emisoras-de-dinero-electronico
+    additional_registers: []
+    relevant_licence_types:
+    - Empresa Emisora de Dinero Electronico (EEDE)
+    - Payment system operators (BCRP oversight)
+    last_verified: '2026-09-28'
+    status: reachable
+    notes: EEDE directory only; payment facilitators/acquirers are generally not separately licensed by SBS.
+    regulator_url_status: reachable
+    regulator_url_http: 302
+    register_url_status: reachable
+    register_url_http: 302
+    register_url_manual_status: reachable
+    regulator_url_manual_status: reachable
+    verification_note: Script got HTTP 302 (redirect not followed cleanly) on 2026-09-28; the EEDE directory page
+      loaded in the Browser pane (title "Empresas Emisoras de Dinero Electronico"; JS-rendered list).
+  AR:
+    code: AR
+    regulator: Banco Central de la Republica Argentina (BCRA)
+    regulator_url: https://www.bcra.gob.ar
+    register_url: https://www.bcra.gob.ar/en/registry-of-payment-service-providers-psps/
+    additional_registers: []
+    relevant_licence_types:
+    - Proveedor de Servicios de Pago que ofrece Cuentas de Pago (PSPCP) - registered with BCRA
+    - Payment initiation service providers
+    last_verified: '2026-09-28'
+    status: reachable
+    notes: BCRA Registry of Payment Service Providers (PSP).
+    regulator_url_status: reachable
+    regulator_url_http: 403
+    register_url_status: reachable
+    register_url_http: 200
+    regulator_url_manual_status: reachable
+    verification_note: Root site returned 403 to the script on one run and 200 on another (2026-09-28); loads via
+      WebFetch. The PSP registry page returned HTTP 200 to the script.
