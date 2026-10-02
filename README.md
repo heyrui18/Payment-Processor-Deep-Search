@@ -1,21 +1,28 @@
 # Payment-Processor-Deep-Search
 
-Claude Code skill **`psp-hunter`**: evidence-backed web discovery and first-pass screening of payment service providers
-(PSPs, processors, aggregators, acquirers, orchestration platforms) for given **markets × payment channels**, scored against a
-**merchant profile**. It is a discovery layer only: shortlisted candidates are handed off to the `psp-due-diligence` skill, which owns
-the full 13-section due diligence.
+**Find the right payment providers for a country and payment method, backed by real sources.**
 
-- Skill: `.claude/skills/psp-hunter/` (`SKILL.md` has the full workflow, inputs, evidence standard and output rules)
-- Requirements: Python 3 and `pip install -r .claude/skills/psp-hunter/requirements.txt` (openpyxl, PyYAML)
-- Output per run, in `outputs/psp-hunter/{region}_{YYYY-MM-DD}/`: `shortlist.xlsx`, `report.md`, `raw/*.json`
-- Use: open this folder as a Claude Code project, or copy `.claude/skills/psp-hunter/` into another project
+Say you want to accept GCash in the Philippines, or PIX in Brazil. Which payment companies can actually handle that for you?
+This tool is a Claude Code skill that researches the web, builds a shortlist, and shows the evidence behind every claim, so you can
+see what is proven and what is only a company's marketing.
 
-## What it does differently
+It is a first screening step, not a final decision. The best candidates are passed on to the `psp-due-diligence` skill for a full
+background check.
 
-- **Evidence-backed.** Every material fact carries `source_url`, `source_title`, `date_accessed` and a confidence rating. Unknowns stay `Unverified` or `Not found`; nothing is inferred.
-- **Channel support is only "Confirmed" when a source ties the PSP, the channel and the market together.** "300+ payment methods globally" proves nothing. "Not found" means no supporting public evidence was found, not that the channel is unsupported.
-- **Red flags override scores.** A confirmed unlicensed-activity, sanctions, enforcement or MCC-prohibition flag forces *Do not proceed*; an ambiguous one forces *Needs manual review*, whatever the numeric score.
-- **Fails loudly.** The workbook builder rejects missing provenance, unproven Confirmed channels, dropped requested pairs, licence/entity mismatches, hidden red flags, personal contacts and scores that can't be reproduced.
+**What you get from each search**
+- An Excel shortlist comparing the providers (scores, risks, contacts and sources)
+- A short written report with the main findings and recommended next steps
+- The detailed evidence for every provider, so you can check it yourself
+
+**How to use it:** open this folder in Claude Code and describe what you need, for example
+"Find providers for GCash and Maya in the Philippines". (Needs Python 3; see `SKILL.md` for setup details.)
+
+## Why you can trust the results
+
+- **Everything has a source.** Each fact links to where it came from and the date it was checked. If something couldn't be verified, it says so instead of guessing.
+- **"Supported" only when it is proven.** A provider is marked as supporting a payment method in a country only when a source names that provider, that method and that country. Vague claims such as "supports 300+ payment methods" don't count. "Not found" means no evidence turned up, not that the method is unsupported.
+- **Serious risks can't be hidden by a good score.** If a provider is unlicensed, sanctioned, under enforcement action, or bans your type of business, it is ruled out or sent for manual review, whatever its score.
+- **Mistakes are caught.** The tool refuses to produce results if sources are missing, a requested payment method was skipped, or the numbers don't add up.
 
 ## Examples
 
