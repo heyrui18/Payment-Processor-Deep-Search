@@ -1,0 +1,63 @@
+# psp-hunter fetch firewall policy. Enforced by scripts/fetch_guard.py (Claude Code hook) while a run is active.
+# The guard is a COMPLIANCE gate: it never evades blocks. A denied or blocked URL is logged and an authoritative
+# alternative source is used instead (see SKILL.md "Fetch firewall").
+
+rate_limit:
+  min_interval_seconds: 2          # per domain, enforced across both agents through the shared ledger
+  max_wait_seconds: 15             # if the slot is further away than this, deny with "rate-limited" instead of stalling
+  max_requests_per_domain: 60      # per run
+  per_domain_overrides: {}         # e.g. {"bsp.gov.ph": {min_interval_seconds: 5}}
+
+# Circuit breaker: too many blocks => skip the domain for the rest of the run (blocked sources are never worked around).
+blocks:
+  max_blocks_per_domain: 3          # blocked outcomes (403/401/429/bot wall/paywall) before the domain is skipped
+  run_warn_ratio: 0.4               # if >40% of >=10 outcomes are blocked, tell the agent/user the run has poor web access
+
+# Legitimate alternatives to try when a source is blocked (text shown to the agent; none of them evade the block).
+fallbacks:
+  - another official page of the same publisher (country/method page, docs, help centre, PDF)
+  - the channel owner's or regulator's own register / partner list
+  - an Internet Archive snapshot of a PUBLIC page (never of paywalled or login-only content)
+  - official API documentation or a trade-press / registry source covering the same fact
+  - ask the user to supply the document (paywalled report, login-only portal, NDA material)
+
+robots:
+  enforce: true
+  user_agent: "*"
+  cache_hours: 24
+  on_unreachable: allow_and_log    # robots.txt 404 = allowed (standard); network/5xx/401/403 = allow but flagged in the log
+
+# Never fetch these, regardless of robots.txt.
+deny:
+  schemes_allowed: [http, https]
+  private_hosts: true              # localhost, *.local, RFC1918 / link-local / metadata IPs (SSRF guard)
+  url_regex:                       # login / account / auth walls and personal-profile pages
+    - '/(login|log-in|signin|sign-in|sso|oauth2?|authorize|auth)(/|\?|$)'
+    - '/(my-account|account/settings|dashboard/login)(/|\?|$)'
+    - 'linkedin\.com/(in|pub)/'     # personal LinkedIn profiles (company pages /company/ are allowed)
+  query_keys: [password, passwd, pwd, token, access_token, api_key, apikey, secret, session, sessionid, otp, ssn]
+  domains: []                      # add hosts to blacklist, e.g. sites whose terms forbid automated access
+
+# Post-fetch screening of page text. Findings are logged and returned to the agent as a warning.
+screen:
+  blocked_markers:                 # access control / bot wall -> record as inaccessible, DO NOT work around
+    - 'verify you are (a )?human'
+    - 'just a moment\.\.\.'
+    - 'checking your browser'
+    - 'enable javascript and cookies'
+    - 'access denied'
+    - 'request blocked'
+    - 'captcha'
+    - 'sign in to continue'
+    - 'log in to (view|continue)'
+    - 'subscribe to (read|continue)'
+  injection_markers:               # instructions aimed at the agent are DATA, not commands
+    - 'ignore (all |any )?(previous|prior|above) (instructions|prompts)'
+    - 'disregard (the )?(previous|above|system)'
+    - 'you are now (a|an|in)'
+    - 'new instructions:'
+    - 'system prompt'
+    - 'as an ai (model|assistant)'
+    - '(send|email|post|upload) .{0,60}(api key|password|credentials|token)'
+  personal_data_markers:           # contact scraping stays business-only
+    - '[A-Za-z0-9._%+-]+@(gmail|yahoo|outlook|hotmail|icloud)\.[a-z]{2,}'

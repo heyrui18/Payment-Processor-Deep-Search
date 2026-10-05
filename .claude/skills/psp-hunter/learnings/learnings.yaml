@@ -1,0 +1,4 @@
+# Research learnings for psp-hunter. Managed with scripts/learnings.py (see learning_store.py for the layer rules).
+# scope: global | pattern | regional.  status: proposed (not used) -> approved (used automatically in later runs) -> retired.
+# Transferable entries are written as techniques; the specific example that produced them is kept in `origin`.
+entries: []

@@ -50,3 +50,6 @@ A fact without `source_id` must carry its own `date_accessed` and may only asser
 
 One record per **legal entity that would contract the merchant**. Subsidiaries/brands that only route to the parent
 (e.g. Dragonpay → Xendit) go in `metadata.entity_relations` and `corporate`, not as separate candidates.
+
+## Optional channel-row field: `acceptance_mode`
+`online | in_store | both | unspecified` - what the cited evidence shows about how the channel is accepted through this PSP (e.g. Octopus partner lists do not separate online from in-store). Used by the report's "Answer at a glance" table; defaults to "not recorded".

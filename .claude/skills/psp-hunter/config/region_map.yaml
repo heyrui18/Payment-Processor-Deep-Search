@@ -11,6 +11,13 @@ regions:
     - TH
     - PH
     - VN
+  GCC:
+    - SA
+    - AE
+    - KW
+    - QA
+    - BH
+    - OM
   LATAM:
     - BR
     - MX
@@ -25,11 +32,16 @@ aliases:
   "SOUTH EAST ASIA": SEA
   "LATIN AMERICA": LATAM
   "LATAM": LATAM
+  "GULF": GCC
+  "GULF COOPERATION COUNCIL": GCC
 
 # Terms that must never be silently expanded. Ask the user which countries they mean.
 ambiguous:
   - APAC
   - ASIA
+  - MENA
+  - MIDDLE EAST
+  - GULF STATES
   - ASEAN
   - SOUTH AMERICA
   - CENTRAL AMERICA
@@ -49,3 +61,13 @@ countries:
   CL: Chile
   PE: Peru
   AR: Argentina
+  SA: Saudi Arabia
+  AE: United Arab Emirates
+  KW: Kuwait
+  QA: Qatar
+  BH: Bahrain
+  OM: Oman
+  KR: South Korea
+  JP: Japan
+  CN: China
+  HK: Hong Kong

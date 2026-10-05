@@ -15,7 +15,16 @@ background check.
 - The detailed evidence for every provider, so you can check it yourself
 
 **How to use it:** open this folder in Claude Code and describe what you need, for example
-"Find providers for GCash and Maya in the Philippines". (Needs Python 3; see `SKILL.md` for setup details.)
+"Find providers for GCash and Maya in the Philippines", or simply "Extract PSPs for payment method Mada".
+(Needs Python 3 with `openpyxl` and `PyYAML`; see `SKILL.md` for setup details.)
+
+## How it works
+
+1. **Discovery.** Two independent Opus research agents work in parallel: a **local / regional PSP researcher** (providers native to or established in the market) and a **cross-border PSP researcher** (international and global providers that can process the method there). Their findings are merged and de-duplicated by legal entity, and disagreements between them are kept visible instead of silently resolved.
+2. **Local-language research, automatically.** Each market is marked as needing local-language search (required, likely or optional) and the agents get the local terms to start from. You never have to ask for it.
+3. **Screening (optional, on request).** The top candidates are screened in depth (licensing, business-model fit, settlement, security, reputation, scoring) and shortlisted; the best ones are handed to `psp-due-diligence`.
+4. **Learning.** Useful discoveries become reusable research learnings that improve later runs (see below).
+5. **A readable summary.** Key findings first, a shortlist with direct links to each PSP's official page, risks and next steps, with process detail collapsed at the end.
 
 ## Why you can trust the results
 
@@ -57,8 +66,8 @@ Channel wording is preserved and normalised through `config/channel_map.yaml` (f
 ### 3. Build the outputs after the research is written to `raw/*.json`
 
 ```bash
-python .claude/skills/psp-hunter/scripts/build_xlsx.py   outputs/psp-hunter/PH_2026-09-28
-python .claude/skills/psp-hunter/scripts/build_report.py outputs/psp-hunter/PH_2026-09-28
+python .claude/skills/psp-hunter/scripts/build_xlsx.py   outputs/psp-hunter/<run>
+python .claude/skills/psp-hunter/scripts/build_report.py outputs/psp-hunter/<run>
 ```
 If validation fails, nothing is written and each problem names the candidate and field, for example:
 ```
@@ -67,40 +76,40 @@ BUILD FAILED - 2 validation error(s); nothing was written:
   - [dlocal] channels: requested pair PH x SEVEN_ELEVEN_CLIQQ has 0 rows (expected exactly 1) - do not drop pairs
 ```
 
-### 4. Worked example: Philippines quick run (2026-09-28)
+### 4. What a test run does
 
-Requested: GCash, Maya, 7-Eleven CLIQQ · merchant profile: digital goods / gaming / prepaid credits, Singapore contracting entity · 9 candidates screened.
+A test run takes a payment method as the research target (for example a card scheme, wallet or cash-voucher method) and shows the whole chain working end to end. It can:
 
-| Candidate | Requested pairs Confirmed | Score | Confidence | Result |
-|---|---|---|---|---|
-| Xendit (incl. Dragonpay) | 3/3 | 61 | Medium | Candidate for full DD → `Handoff: psp-due-diligence` |
-| 2C2P | 2/3 | 56 | Medium | Candidate for full DD → `Handoff: psp-due-diligence` |
-| HitPay | 1/3 | 53 | Medium | Candidate for full DD → `Handoff: psp-due-diligence` |
-| Antom | 2/3 | 53 | Medium | Candidate for full DD → `Handoff: psp-due-diligence` |
-| dLocal | 2/3 | 51 | Medium | Candidate for full DD → `Handoff: psp-due-diligence` |
-| PayMongo | 2/3 | 61 | Medium | Needs manual review (policy lists "cross-border acquiring" as prohibited) |
-| EBANX | 2/3 | 50 | Low | Needs manual review (no BSP-registered entity found) |
-| Nuvei | 1/3 | 37 | Medium | Needs manual review (no BSP entity found; FTC settlement announced 2026-09-04) |
-| AltPayNet | 0/3 | 42 | Low | Needs manual review (GCash only claimed, 2021 company post) |
+- **Accept a payment method as the research target**, infer the market from it when it maps to one country, and ask you to confirm any region alias before researching.
+- **Identify relevant local and regional PSPs**, starting from the payment method owner's official partner or acquirer lists and regulator registers.
+- **Independently identify cross-border PSPs** that can process the method for foreign merchants, using their own payment-method pages and API documentation.
+- **Conduct local-language research when appropriate**, with translated search terms and native-language sources, chosen automatically per market.
+- **Validate coverage using authoritative sources**: a provider counts as supporting a method only when a source ties that provider, that method and that market together; marketing claims stay "claimed - needs validation".
+- **Consolidate and de-duplicate** the two agents' findings, flagging conflicting classifications or evidence.
+- **Shortlist relevant PSPs and give useful official links**: each shortlisted PSP appears as `Name - [Official page](link)`, using the PSP's own page that best evidences the method, with its classification (local / regional / cross-border), coverage, concise evidence and validation status.
+- **Capture research learnings** and apply the transferable ones to future regions, keeping region-specific findings scoped to their market (see "Learning across regions").
+- **Produce a concise, readable research summary** (`PSP_Search_<method>_<market>_<date>.md`) plus the Excel workbook and per-provider evidence files, without internal labels or debugging terms.
 
-What the run found, all from the sources cited in the workbook:
-- No candidate reached "Recommended for full DD" (score ≥ 70, Medium+ confidence, no open High/Critical flags).
-- 7-Eleven CLIQQ is the thinnest channel: Confirmed only for Xendit; GCash is Confirmed for 8 of 9 candidates and Maya for 6 of 9.
-- No official GCash, Maya or CLIQQ list of authorised PSPs was located, so channel support rests on each PSP's own documentation.
-- Only 4 of 314 rows on the BSP operator-of-payment-system register carry the merchant-acquisition marker, none of them a candidate, so merchant-acquiring authority is unproven for every candidate.
-- Singapore-entity contracting eligibility was unverified for every candidate.
+Generated outputs (reports, workbooks, evidence files, the learnings gathered during runs) stay local under `outputs/`, which is git-ignored.
+The quickest check that everything works is `.claude/skills/psp-hunter/references/smoke_test.md`.
 
-Example channel-matrix rows (one row per candidate × market × channel; `Not found` still carries the sources checked):
+### Learning across regions
 
-| candidate | market | channel | status | confidence | evidence_summary (shortened) |
-|---|---|---|---|---|---|
-| Xendit | PH | SEVEN_ELEVEN_CLIQQ | Confirmed | High | Dedicated CliQQ docs page (PHP 50-50,000, no refunds) and listed in the PH channel table |
-| HitPay | PH | MAYA | Claimed - unverified | Low | Only search snippets of blog posts claim it; HitPay's own PH page omits Maya |
-| PayMongo | PH | SEVEN_ELEVEN_CLIQQ | Not found | Medium | Product page lists no 7-Eleven/OTC method; docs page returned "Page not found" |
+Research learnings are stored as short, structured entries (`learnings/learnings.yaml`, managed by `scripts/learnings.py`) in three layers:
 
-Example red flag (status `Potential - manual review`, so the recommendation becomes *Needs manual review* regardless of PayMongo's 61 score):
+| Layer | Holds | Applied to |
+|---|---|---|
+| Global | Reusable research techniques: effective search strategies and query structures, local-language techniques, reliable source types, ways to validate method support, why PSPs get missed | Every run |
+| Similar-market pattern | Techniques for markets that share a trait (local-language need, language family, kind of payment method) | Runs sharing that trait |
+| Regional | Findings specific to one market or payment method (a source, a missed provider, a local term) | That market only |
 
-> **PayMongo**: "Cross-border acquiring" listed as a prohibited business, which may exclude a Singapore contracting entity. Scope is undefined, so it is not treated as a confirmed prohibition.
+Transferable learnings must be written as techniques: the tool rejects entries that name a country, payment method, provider or local-script text, and keeps the example that taught the lesson separately. This generalises the *technique*, not the *finding*, so a lesson from one language market can improve research in another without importing facts that don't apply.
+New learnings start as proposals; once you approve them they are briefed to both agents automatically before every later run, and the summary shows what was applied and what is new. Caps, expiry of unconfirmed entries and the approval step prevent uncontrolled drift.
+
+### Fetch firewall
+
+While a run is active, hooks route every web fetch through a compliance gate (`scripts/fetch_guard.py`, policy in `config/fetch_policy.yaml`): robots.txt, per-domain rate limits, no login or personal-profile pages, no private hosts, blocked pages are logged and never retried or worked around, and a domain is skipped after repeated blocks.
+It is opt-in: copy the hook entries from `.claude/skills/psp-hunter/fetch_guard_hook_settings.json` into your project's `.claude/settings.json`. It never circumvents blocks, CAPTCHAs, logins or paywalls.
 
 ### 5. Workbook tabs (flat tables for Power BI / SharePoint / Power Query)
 
@@ -119,16 +128,16 @@ Dates are ISO (`YYYY-MM-DD`), there are no merged cells, headers are frozen with
 ### 6. Compare two runs
 
 ```bash
-python .claude/skills/psp-hunter/scripts/diff_runs.py outputs/psp-hunter/PH_2026-09-28 outputs/psp-hunter/PH_2026-12-28
+python .claude/skills/psp-hunter/scripts/diff_runs.py outputs/psp-hunter/<old_run> outputs/psp-hunter/<new_run>
 ```
-The diff is semantic (not a JSON blob comparison) and writes `diff.md` and `diff.json`. Illustrative output from a test against a deliberately modified copy of the run:
+The diff is semantic (not a JSON blob comparison) and writes `diff.md` and `diff.json`. It reports new and removed candidates, new and lost channels, licence and ownership changes, new adverse media, red-flag, score and recommendation changes, and material source changes.
+Illustrative output:
 ```
-New candidates (1): Paynamics (Paynamics Technologies, Inc.)
-Removed candidates (1): AltPayNet (ALTPAYNET CORP.)
+New candidates (1): <provider> (<legal entity>)
+Removed candidates (1): <provider> (<legal entity>)
 
-## 2c2p
-- channel_lost: {"market": "PH", "channel": "MAYA", "from": "Confirmed", "to": "Not found"}
-## nuvei
+## <candidate>
+- channel_lost: {"market": "<market>", "channel": "<channel>", "from": "Confirmed", "to": "Not found"}
 - red_flag_changed: {"field": "status", "from": "Potential - manual review", "to": "Confirmed"}
 - recommendation_change: {"from": "Needs manual review", "to": "Do not proceed"}
 ```
@@ -145,11 +154,15 @@ after re-checking by hand, set `<key>_manual_status` so the script keeps your re
 
 | File | Purpose |
 |---|---|
-| `config/region_map.yaml` | Region aliases (SEA, LATAM) to country codes; ambiguous terms |
-| `config/channel_map.yaml` | 53 canonical SEA/LATAM channels: aliases, owner, official partner-list and docs URLs, `partner_list_status` (44 are still `not_searched`) |
-| `config/regulators.yaml` | Regulator and licence-register URLs for 12 countries with reachability status |
+| `config/region_map.yaml` | Region aliases (SEA, LATAM, GCC) to country codes; ambiguous terms |
+| `config/channel_map.yaml` | Canonical channels (SEA, LATAM and others): aliases, owner, official partner-list and docs URLs, `partner_list_status` (most are still `not_searched`) |
+| `config/regulators.yaml` | Regulator and licence-register URLs per country with reachability status (new entries start unchecked) |
+| `config/language_map.yaml` | Per-market local-language need, seed search terms and local payment-method names |
+| `config/fetch_policy.yaml` | Fetch-firewall policy: rate limits, deny rules, block circuit breaker, screening markers |
 | `config/scoring.yaml` | Dimensions, weights (must total 100), enums, red-flag overrides, shortlist thresholds, recommendation rules |
 | `config/existing_partners.txt` | Existing partners: labelled *Existing partner – check coverage expansion*, never excluded |
+| `agents/` | Briefs for the two research agents and the rules they share |
+| `learnings/learnings.yaml` | Approved and proposed research learnings (ships empty) |
 
 ## Limits
 

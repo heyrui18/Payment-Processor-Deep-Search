@@ -1,0 +1,110 @@
+# Local-language research plan. The skill decides this automatically - the user never has to ask.
+# need: required  = English results are known to be incomplete -> the local-language pass is mandatory
+#       likely    = do an English pass first, then a local-language pass for gaps/validation
+#       optional  = English usually suffices; local language only to resolve a conflict
+# Seed terms are STARTING POINTS for search, not evidence. Agents must verify wording against real local pages
+# and propose corrections through learnings (scripts/learnings.py add --type terminology).
+languages:
+  ar:
+    name: Arabic
+    terms:
+      payment_service_provider: مزود خدمات الدفع
+      payment_gateway: بوابة الدفع
+      merchant_acquiring: خدمات التاجر / استحواذ المتاجر
+      merchant: التاجر
+      online_payments: الدفع الإلكتروني
+  ko:
+    name: Korean
+    terms:
+      payment_gateway_pg: 결제대행사 (PG)
+      payment_service: 결제 서비스
+      easy_pay: 간편결제
+      merchant: 가맹점
+      overseas_payment: 해외결제
+  ja:
+    name: Japanese
+    terms:
+      payment_agency: 決済代行
+      payment_service: 決済サービス
+      merchant: 加盟店
+      acquirer: アクワイアラ
+      overseas_payment: 海外決済
+  zh:
+    name: Chinese
+    terms:
+      payment_service_provider: 支付服务商
+      payment_gateway: 支付网关
+      acquiring: 收单
+      merchant: 商户
+      cross_border_payment: 跨境支付
+  zh_hk:
+    name: Traditional Chinese (Hong Kong)
+    terms:
+      note: seed terms, unverified - 收單 (acquiring), 商戶 (merchant), 網上支付 (online payment), 支付閘道 (payment gateway), 支付服務供應商 (payment service provider)
+  th:
+    name: Thai
+    terms:
+      payment_service_provider: ผู้ให้บริการชำระเงิน
+      payment_gateway: เพย์เมนต์เกตเวย์
+      merchant: ร้านค้า
+  vi:
+    name: Vietnamese
+    terms:
+      payment_gateway: cổng thanh toán
+      payment_intermediary: trung gian thanh toán
+      merchant: đơn vị chấp nhận thanh toán
+  id:
+    name: Bahasa Indonesia
+    terms:
+      payment_gateway: payment gateway
+      payment_organiser: penyelenggara jasa pembayaran
+      merchant: merchant / pedagang
+  pt:
+    name: Portuguese
+    terms:
+      payment_gateway: gateway de pagamento
+      acquirer: adquirente
+      sub_acquirer: subadquirente
+      payment_institution: instituição de pagamento
+  es:
+    name: Spanish
+    terms:
+      payment_gateway: pasarela de pagos
+      acquirer: adquirente
+      payment_aggregator: agregador de pagos
+      merchant: comercio
+  tl:
+    name: Filipino/Tagalog
+    terms:
+      note: Business/payments sources in the Philippines are mostly English; Filipino only for complaints/news.
+
+countries:
+  SA: {languages: [ar], need: required}
+  AE: {languages: [ar], need: likely}
+  KW: {languages: [ar], need: required}
+  QA: {languages: [ar], need: likely}
+  BH: {languages: [ar], need: likely}
+  OM: {languages: [ar], need: likely}
+  KR: {languages: [ko], need: required}
+  JP: {languages: [ja], need: required}
+  CN: {languages: [zh], need: required}
+  HK: {languages: [zh_hk], need: likely}
+  TH: {languages: [th], need: likely}
+  VN: {languages: [vi], need: likely}
+  ID: {languages: [id], need: likely}
+  BR: {languages: [pt], need: required}
+  MX: {languages: [es], need: likely}
+  CO: {languages: [es], need: likely}
+  CL: {languages: [es], need: likely}
+  PE: {languages: [es], need: likely}
+  AR: {languages: [es], need: likely}
+  PH: {languages: [tl], need: optional}
+  SG: {languages: [], need: optional}
+  MY: {languages: [], need: optional}
+
+# Channel-specific local names (add as learned). Key = canonical channel key.
+channel_local_names:
+  OCTOPUS:
+    zh_hk: [八達通, 八達通網上付款]
+  MADA:
+    ar: [مدى, بطاقة مدى]

@@ -73,6 +73,21 @@ def render(run, cands, cfg, partners, cfg_dir):
     for txt in run.get("executive_observations", []):
         es.append(f"- **Market observation:** {txt}")
 
+    # answer at a glance: one row per screened PSP, the first thing the reader sees
+    glance = []
+    for s in sorted(cands, key=lambda s: (not ev[s]["shortlisted"], -ev[s]["weighted_score"])):
+        c, e = cands[s], ev[s]
+        req = [r for r in c["channels"] if (r["market"], r["channel"]) in set(pairs)]
+        modes = sorted({r.get("acceptance_mode", "not recorded") for r in req if r["status"] != "Not found"}) or ["-"]
+        lic = "; ".join(sorted({l["relationship"] for l in c["licensing"]})) or "-"
+        glance.append([c["candidate"]["brand"], c["candidate"]["legal_entity"], c["candidate"]["category"],
+                       f"{e['confirmed_requested']}/{e['requested_total']} Confirmed", ", ".join(modes),
+                       c["settlement"]["contracting_eligibility"], lic, c["candidate"]["mcc_overall"],
+                       e["recommendation"], e["handoff_status"]])
+    es.insert(0, "**Answer at a glance** (one row per screened PSP; 'Unverified' = not proven, not 'no'):\n\n" + md_table(
+        ["PSP", "contracting entity", "type", "requested channel", "acceptance mode", "SG-entity contracting",
+         "licence relationship", "MCC / business-model fit", "recommendation", "handoff"], glance) + "\n")
+
     # 2. market landscape
     ml = []
     for m in run["markets"]:

@@ -1,0 +1,4 @@
+# Generated research outputs, test results and temporary artifacts are never committed
+outputs/
+__pycache__/
+*.pyc

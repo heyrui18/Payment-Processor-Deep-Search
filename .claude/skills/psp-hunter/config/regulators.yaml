@@ -277,3 +277,29 @@ countries:
     regulator_url_manual_status: reachable
     verification_note: Root site returned 403 to the script on one run and 200 on another (2026-09-28); loads via
       WebFetch. The PSP registry page returned HTTP 200 to the script.
+  SA:
+    code: SA
+    regulator: Saudi Central Bank (SAMA)
+    regulator_url: https://www.sama.gov.sa
+    register_url: null
+    additional_registers: []
+    relevant_licence_types:
+    - Payment services provider licence (SAMA Payment Systems / Payment Service Providers regulation) - starting point only; confirm exact class on SAMA's own licensed-institutions page
+    last_verified: null
+    status: unchecked
+    notes: 'regulator_url comes from public search results and is not yet reachability-checked. The licensed
+      payment-service-provider list page was NOT located; SAMA news pages announce individual licences. The
+      researcher must find the current official list (Arabic and English) - do not invent a URL.'
+  HK:
+    code: HK
+    regulator: Hong Kong Monetary Authority (HKMA)
+    regulator_url: https://www.hkma.gov.hk
+    register_url: https://www.hkma.gov.hk/eng/regulatory-resources/registers/register-of-svf-licensees
+    additional_registers: []
+    relevant_licence_types:
+    - Stored Value Facility (SVF) licence - Payment Systems and Stored Value Facilities Ordinance (Cap. 584)
+    - Designated retail payment systems (HKMA) - starting point only
+    last_verified: null
+    status: unchecked
+    notes: 'URLs came from a 2026-10-05 web search, reachability not yet checked. Also check Money Service Operator
+      register (Customs and Excise Department) for payment/remittance activity - URL not located, do not invent.'

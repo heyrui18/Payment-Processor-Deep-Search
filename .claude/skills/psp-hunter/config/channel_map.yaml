@@ -1077,3 +1077,51 @@ channels:
     partner_list_status: not_searched
     last_verified: null
     notes: ''
+  MADA:
+    canonical_name: MADA
+    display_name: mada
+    type: domestic debit card scheme
+    countries:
+    - SA
+    aliases:
+    - mada
+    - Mada
+    - mada card
+    - mada debit
+    - Saudi mada
+    - Saudi Payments Network
+    - SPAN
+    - مدى
+    channel_owner: Saudi Payments / mada (Saudi national debit scheme; SAMA-founded per public sources)
+    owner_site_url: https://mada.com.sa
+    official_partner_url: null
+    official_documentation_url: null
+    partner_list_status: not_searched
+    last_verified: null
+    notes: 'owner_site_url taken from a 2026-10 web search result, reachability NOT yet checked (run
+      scripts/check_urls.py config/channel_map.yaml --update). Whether mada publishes an official
+      acquirer/PSP list is unknown - the researcher must look (incl. Arabic pages).'
+  OCTOPUS:
+    canonical_name: OCTOPUS
+    display_name: Octopus
+    type: stored-value contactless card / wallet (offline + online payment)
+    countries:
+    - HK
+    aliases:
+    - Octopus
+    - Octopus card
+    - Octopus Online Payment
+    - Octopus online
+    - OOP
+    - Octopus Wallet
+    - Octopus App
+    - 八達通
+    channel_owner: Octopus Cards Limited (HKMA stored value facility licensee per its own site)
+    owner_site_url: https://www.octopus.com.hk
+    official_partner_url: https://www.octopus.com.hk/en/consumer/mobile-payment/online-payment/online-merchants/index.html
+    official_documentation_url: null
+    partner_list_status: located_unverified
+    last_verified: null
+    notes: 'URLs came from a 2026-10-05 web search; reachability and whether the "online merchants" page lists
+      acquirers/PSPs (vs. end merchants) are NOT yet verified. Octopus also runs "Octopus for Business" (merchant
+      app). Whether third-party PSPs can acquire Octopus online is for the agents to establish.'
